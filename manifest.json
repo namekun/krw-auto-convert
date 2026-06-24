@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "원화 자동 변환 (KRW Auto Convert)",
+  "version": "1.0.0",
+  "description": "해외 사이트의 외화 가격 옆에 원화(KRW) 환산을 자동으로 표시합니다. 설정 불필요, 깔면 바로 동작.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://open.er-api.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "원화 자동 변환"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

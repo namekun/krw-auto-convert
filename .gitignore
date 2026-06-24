@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Editor cruft
+.vscode/
+.idea/
+*.swp
+
+# Do NOT commit cached exchange-rate data.
+# ExchangeRate-API terms forbid re-distributing their data.
+rates.json
+rates.*.json
+*.rates.json
