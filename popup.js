@@ -11,8 +11,26 @@ function render(data) {
   }
   const u = document.getElementById("updated");
   u.textContent = data && data.updatedStr
-    ? "기준: " + data.updatedStr
-    : (data && data.fetchedAt ? "갱신: " + new Date(data.fetchedAt).toLocaleString("ko-KR") : "환율 정보 없음");
+    ? "기준 환율: " + data.updatedStr
+    : (data && data.rates ? "기준 환율: 알 수 없음" : "환율 정보 없음");
+
+  const c = document.getElementById("checked");
+  if (data && data.fetchedAt) {
+    c.textContent = "마지막 확인: " + relTime(data.fetchedAt) +
+      " (" + new Date(data.fetchedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) + ")";
+  } else {
+    c.textContent = "";
+  }
+}
+
+function relTime(ts) {
+  const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (sec < 60) return "방금 전";
+  const min = Math.floor(sec / 60);
+  if (min < 60) return min + "분 전";
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return hr + "시간 전";
+  return Math.floor(hr / 24) + "일 전";
 }
 
 function loadToggle() {
